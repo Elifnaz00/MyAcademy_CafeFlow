@@ -534,125 +534,50 @@ Müşteri ve sipariş kayıtları ise müşteri arayüzündeki sipariş oluştur
 
 ### 🏠 Ana Sayfa
 
-![Home Page](images/homepage.png)
+![Home Page](images/1.png)
+![Home Page](images/2.png)
 
 ### ☕ Ürün Listeleme
 
-![Products](images/products.png)
-
-### 🔍 Kategori Filtreleme
-
-![Category Filter](images/products-category-filter.png)
-
-### 🔎 Ürün Arama
-
-![Product Search](images/products-search.png)
-
-### 🥤 Ürün Detay
-
-![Product Detail](images/product-detail.png)
+![Products](images/3.png)
 
 ### 🧩 Decorator Pattern – Ürün Özelleştirme
 
-![Product Customization](images/product-customization.png)
+![Product Customization](images/4.png)
 
-### 🛒 Sepet Yönetimi
+### 🛒 QR Masa Siparişi
 
-![Shopping Cart](images/cart.png)
+![Shopping Cart](images/5.png)
+![Shopping Cart](images/6.png)
 
-### 🚚 Strategy Pattern – Teslimat Ücreti
-
-![Delivery Fee](images/cart-delivery.png)
-
-### Ücretsiz Teslimat
-
-![Free Delivery](images/cart-free-delivery.png)
+### Teslimat Siparişi
+![Shopping Cart](images/7.png)
+![Shopping Cart](images/8.png)
 
 ### Gel-Al Siparişi
 
-![Pickup](images/cart-pickup.png)
-
-### 📱 QR Masa Siparişi
-
-![QR Checkout](images/qr-checkout.png)
+![Pickup](images/9.png)
 
 ### Sipariş Başarı Ekranı
 
-![Order Success](images/qr-order-success.png)
-
-### 🔐 Admin Giriş
-
-![Admin Login](images/admin-login.png)
+![Order Success](images/10.png)
 
 ### 📂 Admin Kategori Yönetimi
 
-![Category Management](images/admin-categories.png)
-
-### Kategori Ekleme
-
-![Create Category](images/admin-category-create.png)
-
-### Kategori Güncelleme
-
-![Edit Category](images/admin-category-edit.png)
+![Category Management](images/11.png)
 
 ### 📦 Admin Sipariş Yönetimi
 
-![Order Management](images/admin-orders.png)
-
-### Sipariş Filtreleme
-
-![Order Filter](images/admin-order-filter.png)
-
-### Sipariş Detay
-
-![Order Detail](images/admin-order-detail.png)
+![Order Management](images/12.png)
 
 ### 🔄 State Pattern – Sipariş Durum Yönetimi
 
-![Order State](images/admin-order-state.png)
+![Order State](images/13.png)
 
-### Sipariş Durum Geçmişi
 
-![Order History](images/admin-order-history.png)
 
-### State Pattern – Veritabanı Sonucu
 
-![State Database Result](images/state-database-result.png)
 
-### 🔔 Observer Pattern – Bildirim Kayıtları
-
-![Observer Notifications](images/observer-notifications.png)
-
-### QR Masa Siparişi – Admin Detay
-
-![Table Order](images/admin-table-order.png)
-
-### QR Masa Siparişi – Veritabanı Sonucu
-
-![QR Database Result](images/qr-database-result.png)
-
-### 🗄️ Veritabanı Diyagramı
-
-![Database Diagram](images/database-diagram.png)
-
-### Veritabanı Tabloları
-
-![Database Tables](images/database-tables.png)
-
-### Veritabanı Index Yapıları
-
-![Database Indexes](images/database-indexes.png)
-
-### Veritabanı Constraint Yapıları
-
-![Database Constraints](images/database-constraints.png)
-
-### Seed Data
-
-![Seed Data](images/database-seed-data.png)
-
----
 
 ## 🧪 Örnek Test Senaryoları
 
