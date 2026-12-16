@@ -570,9 +570,13 @@ Müşteri ve sipariş kayıtları ise müşteri arayüzündeki sipariş oluştur
 
 ![Order Management](images/12.png)
 
-### 🔄 State Pattern – Sipariş Durum Yönetimi
+### Sipariş Detay
 
 ![Order State](images/13.png)
+
+### 🔄 State Pattern – Sipariş Durum Yönetimi
+
+![Order State](images/14.png)
 
 
 
