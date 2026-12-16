@@ -1,0 +1,320 @@
+﻿@model CafeFlow.Dto.ProductDtos.ProductDetailDto
+@using System.Globalization
+
+@{
+    ViewData["Title"] = Model.Name;
+
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/product-detail.css"
+          asp-append-version="true" />
+}
+
+<section class="cf-detail-section" id="productSection">
+
+    <div class="container">
+
+        <!-- Back to Menu -->
+        <a asp-controller="Product"
+           asp-action="Index"
+           class="cf-back-link">
+
+            <i class="bi bi-arrow-left"></i>
+            Back to Menu
+
+        </a>
+
+        <div class="row g-5">
+
+            <!-- Product Image -->
+            <div class="col-lg-6">
+
+                <div class="cf-product-gallery">
+
+                    <div class="cf-main-image">
+
+                        <img src="@Model.ImageUrl"
+                             alt="@Model.Name"
+                             class="img-fluid rounded-4 w-100" />
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Product Information -->
+            <div class="col-lg-6">
+
+                <div class="cf-product-info">
+
+                    <span class="cf-product-category">
+                        @Model.CategoryName
+                    </span>
+
+                    <h1 class="cf-product-title">
+                        @Model.Name
+                    </h1>
+
+                    <p class="cf-product-description">
+                        @Model.Description
+                    </p>
+
+                    <div class="cf-product-price mb-4">
+
+                        <strong id="unitPrice">
+                            @Model.DefaultSizePrice.ToString("C2", culture)
+                        </strong>
+
+                    </div>
+
+                    <!-- Customization Form -->
+                    <form id="customizeForm"
+                          asp-controller="Cart"
+                          asp-action="AddToCart"
+                          method="post"
+                          asp-antiforgery="true">
+
+                        <input type="hidden"
+                               name="ProductId"
+                               value="@Model.Id" />
+
+                        <!-- Product Sizes -->
+                        <fieldset class="cf-customization-group mb-4">
+
+                            <legend class="cf-group-title">
+                                Choose Your Size
+                            </legend>
+
+                            <div class="cf-size-grid">
+
+                                @foreach (var size in Model.Sizes)
+                                {
+                                    <label class="cf-size-card">
+
+                                        <input type="radio"
+                                               name="ProductSizeId"
+                                               value="@size.Id"
+                                               data-price="@size.AdditionalPrice.ToString(CultureInfo.InvariantCulture)"
+                                               checked="@size.IsDefault"
+                                               required />
+
+                                        <div class="cf-size-content">
+
+                                            <span class="cf-size-name">
+                                                @size.SizeName
+                                            </span>
+
+                                            <span class="cf-size-price">
+
+                                                @if (size.AdditionalPrice > 0)
+                                                {
+                                                    <span>
+                                                        +@size.AdditionalPrice.ToString("C2", culture)
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span>Included</span>
+                                                }
+
+                                            </span>
+
+                                        </div>
+
+                                    </label>
+                                }
+
+                            </div>
+
+                        </fieldset>
+
+                        <!-- Product Options -->
+                        @foreach (var group in Model.OptionGroups)
+                        {
+                            <fieldset class="cf-customization-group mb-4">
+
+                                <legend class="cf-group-title">
+                                    @group.OptionTypeName
+                                </legend>
+
+                                <div class="cf-option-list">
+
+                                    @if (!group.AllowMultipleSelection)
+                                    {
+                                        <label class="cf-option-card">
+
+                                            <input type="radio"
+                                                   name="optionGroup_@group.OptionType"
+                                                   value=""
+                                                   checked />
+
+                                            <span>No preference</span>
+
+                                        </label>
+                                    }
+
+                                    @foreach (var option in group.Options)
+                                    {
+                                        <label class="cf-option-card">
+
+                                            <input type="@(group.AllowMultipleSelection ? "checkbox" : "radio")"
+                                                   class="cf-option-input"
+                                                   name="@(group.AllowMultipleSelection ? "ProductOptionIds" : $"optionGroup_{group.OptionType}")"
+                                                   value="@option.Id"
+                                                   data-price="@option.AdditionalPrice.ToString(CultureInfo.InvariantCulture)" />
+
+                                            <span class="cf-option-name">
+                                                @option.Name
+                                            </span>
+
+                                            <span class="cf-option-price">
+
+                                                @if (option.AdditionalPrice > 0)
+                                                {
+                                                    <span>
+                                                        +@option.AdditionalPrice.ToString("C2", culture)
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span>Free</span>
+                                                }
+
+                                            </span>
+
+                                        </label>
+                                    }
+
+                                </div>
+
+                            </fieldset>
+                        }
+
+                        <!-- Customer Note -->
+                        <div class="cf-customization-group mb-4">
+
+                            <label for="note"
+                                   class="cf-group-title">
+
+                                Special Instructions
+
+                            </label>
+
+                            <textarea id="note"
+                                      name="Note"
+                                      class="form-control cf-note-input"
+                                      rows="3"
+                                      maxlength="500"
+                                      placeholder="Anything else we should know?"></textarea>
+
+                            <small class="text-muted">
+                                Optional · Maximum 500 characters
+                            </small>
+
+                        </div>
+
+                        <!-- Quantity -->
+                        <div class="cf-customization-group mb-4">
+
+                            <h5 class="cf-group-title">
+                                Quantity
+                            </h5>
+
+                            <div class="cf-quantity-control d-inline-flex align-items-center gap-3">
+
+                                <button type="button"
+                                        id="decreaseQty"
+                                        class="cf-qty-btn"
+                                        aria-label="Decrease quantity">
+
+                                    <i class="bi bi-dash"></i>
+
+                                </button>
+
+                                <span id="quantityText"
+                                      class="cf-quantity-value">
+
+                                    1
+
+                                </span>
+
+                                <button type="button"
+                                        id="increaseQty"
+                                        class="cf-qty-btn"
+                                        aria-label="Increase quantity">
+
+                                    <i class="bi bi-plus"></i>
+
+                                </button>
+
+                                <input type="hidden"
+                                       id="quantity"
+                                       name="Quantity"
+                                       value="1" />
+
+                            </div>
+
+                        </div>
+
+                        <!-- Total Price -->
+                        <div class="cf-order-summary mb-4">
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <span>Total Price</span>
+
+                                <strong id="totalPrice">
+                                    @Model.DefaultSizePrice.ToString("C2", culture)
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Add To Cart Button -->
+                        <button type="submit"
+                                id="addToCartBtn"
+                                class="cf-btn-primary w-100">
+
+                            <i class="bi bi-bag-plus"></i>
+
+                            Add to Cart
+
+                        </button>
+
+                        <!-- Success / Error Message -->
+                        <div id="cartMessage"
+                             class="alert mt-3 d-none"
+                             role="alert"
+                             aria-live="polite">
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    <script>
+        const basePrice = @Model.BasePrice.ToString(CultureInfo.InvariantCulture);
+    </script>
+
+    <script src="~/js/product-detail.js"
+            asp-append-version="true">
+
+        
+    </script>
+
+}

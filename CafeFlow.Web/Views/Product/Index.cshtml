@@ -1,0 +1,111 @@
+@model CafeFlow.Web.Models.Product.ProductIndexViewModel
+@using System.Globalization
+@{ ViewData["Title"] = "Our Menu"; }
+@section Styles {
+    <link rel="stylesheet" href="~/css/products.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/products.js" asp-append-version="true"></script>
+}
+  <header class="cf-page-header">
+    <div class="cf-blob cf-blob-1"></div>
+    <div class="cf-blob cf-blob-2"></div>
+    <span class="cf-deco cf-deco-1" aria-hidden="true"><i class="bi bi-cup-hot"></i></span>
+    <span class="cf-deco cf-deco-2" aria-hidden="true"><i class="bi bi-flower1"></i></span>
+    <span class="cf-deco cf-deco-3" aria-hidden="true"><i class="bi bi-cake2"></i></span>
+    <span class="cf-deco cf-deco-4" aria-hidden="true"><i class="bi bi-heart"></i></span>
+
+    <div class="container position-relative">
+      <nav aria-label="Breadcrumb">
+        <div class="cf-breadcrumb">
+          <a asp-controller="Home" asp-action="Index"><i class="bi bi-house-heart"></i> Home</a>
+          <i class="bi bi-chevron-right"></i>
+          <span aria-current="page">Our Menu</span>
+        </div>
+      </nav>
+      <h1 class="cf-page-title">A Little Something <em>Delicious</em></h1>
+      <p class="cf-page-sub">
+        Explore our handcrafted coffees, delightful desserts, refreshing drinks, and freshly prepared treats.
+      </p>
+    </div>
+  </header>
+
+<section class="cf-menu-section">
+    <div class="container">
+        <div class="cf-cat-scroll" id="categoryBar" aria-label="Product categories">
+            <a class="cf-pill @(Model.SelectedCategoryId == null ? "active" : "")"
+               asp-action="Index" asp-route-searchTerm="@Model.SearchTerm">
+                <i class="bi bi-grid"></i> All
+            </a>
+            @foreach (var category in Model.Categories)
+            {
+                <a class="cf-pill @(Model.SelectedCategoryId == category.Id ? "active" : "")"
+                   asp-action="Index" asp-route-categoryId="@category.Id" asp-route-searchTerm="@Model.SearchTerm">
+                    <i class="bi @(category.Icon ?? "bi-cup-hot")"></i> @category.Name
+                </a>
+            }
+        </div>
+        <form class="cf-toolbar" asp-controller="Product" asp-action="Index" method="get">
+            @if (Model.SelectedCategoryId.HasValue)
+            {
+                <input type="hidden" name="categoryId" value="@Model.SelectedCategoryId" />
+            }
+            <div class="cf-search">
+                <i class="bi bi-search"></i>
+                <input type="search" name="searchTerm" id="searchInput" value="@Model.SearchTerm" placeholder="Search for your favorite treat..." aria-label="Search products" />
+            </div>
+            <button type="submit" class="btn cf-btn-primary">Search</button>
+        </form>
+        <div class="cf-results-bar">
+            <span>Showing <strong>@Model.TotalProductCount</strong> delicious treats</span>
+            <a asp-action="Index" class="cf-reset-link show"><i class="bi bi-arrow-counterclockwise"></i> Reset filters</a>
+        </div>
+        <div class="row g-4" id="menuGrid">
+            @foreach (var product in Model.Products)
+            {
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-3 cf-grid-item">
+                    <article class="cf-product-card">
+                        <div class="cf-product-img">
+                            <a asp-action="Detail" asp-route-id="@product.Id" class="cf-product-img-link">
+                                @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                                {
+                                    <img src="@product.ImageUrl" alt="@product.Name" loading="lazy" data-fallback="coffee" />
+                                }
+                                else
+                                {
+                                    <div class="cf-img-fallback"><i class="bi bi-cup-hot"></i></div>
+                                }
+                            </a>
+                            @if (product.IsPopular)
+                            {
+                                <span class="cf-tag cf-tag-popular">Popular</span>
+                            }
+                            else if (product.IsFeatured)
+                            {
+                                <span class="cf-tag cf-tag-chef">Featured</span>
+                            }
+                        </div>
+                        <div class="cf-product-body">
+                            <div class="cf-product-meta"><span class="cf-cat-label">@product.CategoryName</span></div>
+                            <h3><a asp-action="Detail" asp-route-id="@product.Id">@product.Name</a></h3>
+                            <p>@product.Description</p>
+                            <div class="cf-product-foot">
+                                <span class="cf-price"><small>from</small>@product.StartingPrice.ToString("C2", CultureInfo.GetCultureInfo("tr-TR"))</span>
+                                <a asp-action="Detail" asp-route-id="@product.Id" class="btn cf-add-btn"><i class="bi bi-sliders"></i> Customize</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+        @if (Model.Products.Count == 0)
+        {
+            <div class="cf-empty-state">
+                <span class="cf-cat-icon"><i class="bi bi-search-heart"></i></span>
+                <h3>No treats found</h3>
+                <p>Try another search or clear the filters to see the full menu.</p>
+                <a asp-action="Index" class="btn cf-btn-outline">Show all products</a>
+            </div>
+        }
+    </div>
+</section>

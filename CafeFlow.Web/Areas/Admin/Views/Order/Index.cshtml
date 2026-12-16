@@ -1,0 +1,210 @@
+﻿@model List<OrderListDto>
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Orders";
+
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+
+    int? selectedStatus = ViewBag.SelectedStatus;
+    int? selectedOrderType = ViewBag.SelectedOrderType;
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/admin-order.css"
+          asp-append-version="true" />
+}
+
+<div class="adm-page-head">
+
+    <div>
+        <h1 class="adm-page-title">Order Management</h1>
+
+        <p class="adm-page-sub">
+            Track and manage your cafe orders.
+        </p>
+    </div>
+
+</div>
+
+<section class="adm-card ao-card">
+
+    <form asp-action="Index"
+          method="get"
+          class="ao-filter">
+
+        <div>
+            <label class="ao-label">Order Status</label>
+
+            <select name="status" class="form-select">
+
+                <option value="">All Statuses</option>
+
+                @foreach (var status in Enum.GetValues<OrderStatus>())
+                {
+                    <option value="@((int)status)"
+                            selected="@(selectedStatus == (int)status)">
+                        @status
+                    </option>
+                }
+
+            </select>
+        </div>
+
+        <div>
+            <label class="ao-label">Order Type</label>
+
+            <select name="orderType" class="form-select">
+
+                <option value="">All Order Types</option>
+
+                @foreach (var type in Enum.GetValues<OrderType>())
+                {
+                    <option value="@((int)type)"
+                            selected="@(selectedOrderType == (int)type)">
+                        @type
+                    </option>
+                }
+
+            </select>
+        </div>
+
+        <button type="submit"
+                class="ao-btn ao-btn-primary">
+
+            <i class="bi bi-funnel"></i>
+            Filter
+
+        </button>
+
+        <a asp-action="Index"
+           class="ao-btn ao-btn-light">
+
+            <i class="bi bi-arrow-counterclockwise"></i>
+            Reset
+
+        </a>
+
+    </form>
+
+    <div class="ao-result-count">
+        Showing @Model.Count orders
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="ao-table">
+
+            <thead>
+                <tr>
+                    <th>Order Number</th>
+                    <th>Customer</th>
+                    <th>Order Type</th>
+                    <th>Order Date</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var order in Model)
+                {
+                    <tr>
+
+                        <td>
+                            <strong class="ao-order-number">
+                                @order.OrderNumber
+                            </strong>
+                        </td>
+
+                        <td>
+                            @(order.CustomerName ?? "Guest")
+
+                            @if (order.TableNumber.HasValue)
+                            {
+                                <small class="ao-muted d-block">
+                                    Table @order.TableNumber
+                                </small>
+                            }
+                        </td>
+
+                        <td>
+
+                            <span class="ao-type">
+
+                                @if (order.OrderType == (int)OrderType.Delivery)
+                                {
+                                    <i class="bi bi-truck"></i>
+                                }
+                                else if (order.OrderType == (int)OrderType.Pickup)
+                                {
+                                    <i class="bi bi-bag"></i>
+                                }
+                                else
+                                {
+                                    <i class="bi bi-qr-code"></i>
+                                }
+
+                                @order.OrderTypeName
+
+                            </span>
+
+                        </td>
+
+                        <td>
+                            @order.OrderDate.ToString("dd.MM.yyyy HH:mm")
+                        </td>
+
+                        <td>
+                            <strong>
+                                @order.TotalPrice.ToString("N2", culture) ₺
+                            </strong>
+                        </td>
+
+                        <td>
+
+                            <span class="ao-status ao-status-@order.OrderStatus">
+                                @order.OrderStatusName
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <a asp-action="Detail"
+                               asp-route-id="@order.Id"
+                               class="ao-btn ao-btn-light">
+
+                                <i class="bi bi-eye"></i>
+                                Detail
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="ao-empty">
+
+            <i class="bi bi-receipt"></i>
+
+            <h4>No orders found</h4>
+
+            <p>Orders will appear here when customers place an order.</p>
+
+        </div>
+    }
+
+</section>

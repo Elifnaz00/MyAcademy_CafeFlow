@@ -1,0 +1,447 @@
+﻿@model OrderDetailDto
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Order Detail";
+
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/admin-order.css"
+          asp-append-version="true" />
+}
+
+<div class="adm-page-head">
+
+    <div>
+
+        <h1 class="adm-page-title">Order Detail</h1>
+
+        <p class="adm-page-sub">
+            @Model.OrderNumber
+        </p>
+
+    </div>
+
+    <a asp-action="Index"
+       class="ao-btn ao-btn-light">
+
+        <i class="bi bi-arrow-left"></i>
+        Back to Orders
+
+    </a>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-xl-8">
+
+        <!-- ORDER INFORMATION -->
+
+        <section class="adm-card ao-card mb-4">
+
+            <div class="ao-card-heading">
+
+                <h4>
+                    <i class="bi bi-receipt"></i>
+                    Order Information
+                </h4>
+
+                <span class="ao-status ao-status-@Model.OrderStatus">
+                    @Model.OrderStatusName
+                </span>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="ao-label">Order Number</div>
+                    <strong>@Model.OrderNumber</strong>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="ao-label">Order Date</div>
+
+                    <strong>
+                        @Model.OrderDate.ToString("dd.MM.yyyy HH:mm")
+                    </strong>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="ao-label">Order Type</div>
+                    <strong>@Model.OrderTypeName</strong>
+
+                </div>
+
+                @if (Model.OrderType == (int)OrderType.Delivery)
+                {
+                    <div class="col-md-6">
+
+                        <div class="ao-label">Delivery Address</div>
+
+                        <strong>@Model.DeliveryAddress</strong>
+
+                    </div>
+                }
+
+                @if (Model.OrderType == (int)OrderType.Pickup)
+                {
+                    <div class="col-md-6">
+
+                        <div class="ao-label">Pickup Time</div>
+
+                        <strong>
+                            @(Model.PickupTime?.ToString("dd.MM.yyyy HH:mm")
+                                                    ?? "As soon as possible")
+                    </strong>
+
+                    </div>
+                                }
+
+                @if (Model.OrderType == (int)OrderType.DineIn)
+                {
+                    <div class="col-md-6">
+
+                        <div class="ao-label">Table Number</div>
+
+                        <strong>Table @Model.TableNumber</strong>
+
+                    </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(Model.Note))
+                {
+                    <div class="col-12">
+
+                        <div class="ao-label">Order Note</div>
+
+                        <div class="ao-note">@Model.Note</div>
+
+                    </div>
+                }
+
+            </div>
+
+        </section>
+
+        <!-- ORDER ITEMS -->
+
+        <section class="adm-card ao-card mb-4">
+
+            <div class="ao-card-heading">
+
+                <h4>
+                    <i class="bi bi-cup-hot"></i>
+                    Order Items
+                </h4>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="ao-table">
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Unit Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+
+                                <td>
+
+                                    <strong>@item.ProductName</strong>
+
+                                    <div class="ao-muted">
+                                        Size: @item.SizeName
+                                    </div>
+
+                                    @foreach (var option in item.Options)
+                                    {
+                                        <div class="ao-option">
+
+                                            <i class="bi bi-plus-circle"></i>
+
+                                            @option.OptionName
+
+                                            (+@option.AdditionalPrice.ToString("N2", culture) ₺)
+
+                                        </div>
+                                    }
+
+                                    @if (!string.IsNullOrWhiteSpace(item.Note))
+                                    {
+                                        <div class="ao-muted mt-2">
+                                            Note: @item.Note
+                                        </div>
+                                    }
+
+                                </td>
+
+                                <td>@item.Quantity</td>
+
+                                <td>
+                                    @item.UnitPrice.ToString("N2", culture) ₺
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        @item.LineTotal.ToString("N2", culture) ₺
+                                    </strong>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- STATUS HISTORY -->
+
+        <section class="adm-card ao-card">
+
+            <div class="ao-card-heading">
+
+                <h4>
+                    <i class="bi bi-clock-history"></i>
+                    Order Status History
+                </h4>
+
+            </div>
+
+            <div class="ao-timeline">
+
+                @foreach (var history in Model.StatusHistories)
+                {
+                    <div class="ao-timeline-item">
+
+                        <div class="ao-timeline-dot"></div>
+
+                        <div class="ao-timeline-content">
+
+                            <strong>
+
+                                @if (history.OldStatus.HasValue)
+                                {
+                                    <span>
+                                        @history.OldStatusName
+                                        <i class="bi bi-arrow-right mx-1"></i>
+                                    </span>
+                                }
+
+                                @history.NewStatusName
+
+                            </strong>
+
+                            <div class="ao-muted mt-1">
+                                @history.Description
+                            </div>
+
+                            <small class="ao-muted">
+
+                                @history.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+
+                                · @(history.ChangedByUserName ?? "System")
+
+                            </small>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <div class="col-xl-4">
+
+        <!-- CUSTOMER INFORMATION -->
+
+        <section class="adm-card ao-card mb-4">
+
+            <div class="ao-card-heading">
+
+                <h4>
+                    <i class="bi bi-person"></i>
+                    Customer
+                </h4>
+
+            </div>
+
+            @if (Model.Customer != null)
+            {
+                <div class="ao-label">Full Name</div>
+
+                <strong>@Model.Customer.FullName</strong>
+
+                <div class="ao-label mt-3">Phone</div>
+
+                <div>@(Model.Customer.PhoneNumber ?? "-")</div>
+
+                <div class="ao-label mt-3">Email</div>
+
+                <div class="text-break">
+                    @(Model.Customer.Email ?? "-")
+                </div>
+            }
+            else
+            {
+                <p class="ao-muted mb-0">Guest customer</p>
+            }
+
+        </section>
+
+        <!-- PRICE SUMMARY -->
+
+        <section class="adm-card ao-card mb-4">
+
+            <div class="ao-card-heading">
+
+                <h4>
+                    <i class="bi bi-wallet2"></i>
+                    Price Summary
+                </h4>
+
+            </div>
+
+            <div class="ao-summary-row">
+
+                <span>Subtotal</span>
+
+                <strong>
+                    @Model.SubTotal.ToString("N2", culture) ₺
+                </strong>
+
+            </div>
+
+            <div class="ao-summary-row">
+
+                <span>Delivery Fee</span>
+
+                <strong>
+                    @Model.DeliveryFee.ToString("N2", culture) ₺
+                </strong>
+
+            </div>
+
+            <div class="ao-summary-total">
+
+                <span>Total</span>
+
+                <strong>
+                    @Model.TotalPrice.ToString("N2", culture) ₺
+                </strong>
+
+            </div>
+
+        </section>
+
+        <!-- STATE PATTERN -->
+
+        <section class="adm-card ao-card">
+
+            <div class="ao-card-heading">
+
+                <h4>
+                    <i class="bi bi-arrow-repeat"></i>
+                    Update Status
+                </h4>
+
+            </div>
+
+            <div class="ao-label">Current Status</div>
+
+            <span class="ao-status ao-status-@Model.OrderStatus">
+                @Model.OrderStatusName
+            </span>
+
+            @if (Model.AllowedNextStatuses.Any())
+            {
+                <form asp-action="UpdateStatus"
+                      method="post"
+                      class="mt-4"
+                      onsubmit="return confirm('Update this order status?');">
+
+                    <input type="hidden"
+                           name="OrderId"
+                           value="@Model.Id" />
+
+                    <label class="ao-label">New Status</label>
+
+                    <select name="NewStatus"
+                            class="form-select"
+                            required>
+
+                        <option value="">Select status</option>
+
+                        @foreach (var status in Model.AllowedNextStatuses)
+                        {
+                            <option value="@status">
+                                @((OrderStatus)status)
+                            </option>
+                        }
+
+                    </select>
+
+                    <label class="ao-label mt-3">
+                        Description (Optional)
+                    </label>
+
+                    <textarea name="Description"
+                          class="form-control"
+                          rows="3"
+                          maxlength="500"
+                          placeholder="Add a status note..."></textarea>
+
+                    <button type="submit"
+                            class="ao-btn ao-btn-primary w-100 mt-3">
+
+                        <i class="bi bi-check2-circle"></i>
+                        Update Status
+
+                    </button>
+
+                </form>
+            }
+            else
+            {
+                <div class="ao-final-status mt-3">
+
+                    <i class="bi bi-lock"></i>
+
+                    This order has reached its final status.
+                    No further changes are allowed.
+
+                </div>
+            }
+
+        </section>
+
+    </div>
+
+</div>

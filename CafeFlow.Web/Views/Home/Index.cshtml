@@ -1,0 +1,294 @@
+@model CafeFlow.Web.Models.Home.HomeIndexViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/home.js" asp-append-version="true"></script>
+}
+<header id="home" class="cf-hero">
+    <div class="cf-blob cf-blob-1"></div>
+    <div class="cf-blob cf-blob-2"></div>
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal">
+          <span class="cf-eyebrow"><i class="bi bi-stars"></i> Freshly baked every morning</span>
+          <h1 class="cf-hero-title">
+            Little moments,<br />
+            <em>beautifully</em> brewed.
+          </h1>
+          <p class="cf-hero-text">
+            Handcrafted coffees, dreamy pink desserts and buttery pastries —
+            made with love in our cozy corner café. Order online, scan at your
+            table, or pick up on the go.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-5">
+            <a href="#order" class="btn cf-btn-primary cf-btn-lg">
+              Order Online <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="#menu" class="btn cf-btn-outline cf-btn-lg">
+              <i class="bi bi-book"></i> View Menu
+            </a>
+          </div>
+          <div class="cf-hero-stats">
+            <div>
+              <strong>@Model.Categories.Count</strong>
+              <span>Menu categories</span>
+            </div>
+            <div class="cf-stat-divider"></div>
+            <div>
+              <strong>@Model.PopularProducts.Count</strong>
+              <span>Popular treats</span>
+            </div>
+            <div class="cf-stat-divider"></div>
+            <div>
+              <strong>3</strong>
+              <span>Ordering options</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 reveal">
+          <div class="cf-hero-visual">
+            <div class="cf-hero-arch">
+              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80"
+                   alt="Latte with latte art on a pastel table" data-fallback="coffee" />
+            </div>
+            <div class="cf-float-card cf-float-1">
+              <span class="cf-float-icon"><i class="bi bi-heart-fill"></i></span>
+              <div>
+                <small>Today's favorite</small>
+                <strong>@(Model.FeaturedProducts.FirstOrDefault()?.Name ?? "CafeFlow")</strong>
+              </div>
+            </div>
+            <div class="cf-float-card cf-float-2">
+              <span class="cf-float-icon cf-icon-peach"><i class="bi bi-qr-code"></i></span>
+              <div>
+                <small>Sitting in?</small>
+                <strong>Scan &amp; order</strong>
+              </div>
+            </div>
+            <div class="cf-hero-badge">
+              <span>Welcome</span>
+              <strong>CF</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<section id="menu" class="cf-section">
+    <div class="container">
+      <div class="cf-section-head reveal">
+        <span class="cf-eyebrow">Explore the menu</span>
+        <h2 class="cf-section-title">Something sweet for every mood</h2>
+        <p class="cf-section-sub">From your first espresso to your afternoon treat, browse our café favorites.</p>
+      </div>
+
+      <div class="row g-4">
+        @foreach (var category in Model.Categories)
+        {
+            <div class="col-6 col-lg-3 reveal">
+                <a asp-controller="Product" asp-action="Index" asp-route-categoryId="@category.Id" class="cf-category-card">
+                    <span class="cf-cat-icon"><i class="bi @(category.Icon ?? "bi-cup-hot")"></i></span>
+                    <h3>@category.Name</h3>
+                    <p>@category.Description</p>
+                    <span class="cf-cat-link">Explore <i class="bi bi-arrow-up-right"></i></span>
+                </a>
+            </div>
+        }
+      </div>
+    </div>
+  </section>
+
+<section id="products" class="cf-section cf-section-tint">
+    <div class="container">
+      <div class="cf-section-head reveal">
+        <span class="cf-eyebrow">Most loved</span>
+        <h2 class="cf-section-title">Popular products</h2>
+      </div>
+      <div class="row g-4">
+        @foreach (var product in Model.PopularProducts)
+        {
+          <div class="col-sm-6 col-lg-4 reveal">
+            <article class="cf-product-card">
+              <div class="cf-product-img">
+                @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                {
+                  <img src="@product.ImageUrl" alt="@product.Name" data-fallback="coffee" loading="lazy" />
+                }
+                else
+                {
+                  <div class="cf-img-fallback"><i class="bi bi-cup-hot"></i></div>
+                }
+                <span class="cf-tag">Popular</span>
+              </div>
+              <div class="cf-product-body">
+                <div class="cf-rating">@product.CategoryName</div>
+                <h3>@product.Name</h3>
+                <p>@product.Description</p>
+                <div class="cf-product-foot">
+                  <span class="cf-price">From @product.StartingPrice.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))</span>
+                  <a class="btn cf-add-btn" asp-controller="Product" asp-action="Detail" asp-route-id="@product.Id">Details <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        }
+      </div>
+      <div class="text-center mt-5 reveal"><a asp-controller="Product" asp-action="Index" class="btn cf-btn-outline cf-btn-lg">See the full menu <i class="bi bi-arrow-right"></i></a></div>
+    </div>
+  </section>
+
+<section id="order" class="cf-section">
+    <div class="container">
+      <div class="cf-section-head reveal">
+        <span class="cf-eyebrow">Ordering made easy</span>
+        <h2 class="cf-section-title">Order the way you want</h2>
+        <p class="cf-section-sub">At home, at your table or on your way — CafeFlow fits right into your day.</p>
+      </div>
+
+      <div class="row g-4 cf-steps">
+        <div class="col-md-4 reveal">
+          <div class="cf-order-card">
+            <span class="cf-order-num">01</span>
+            <span class="cf-order-icon"><i class="bi bi-phone"></i></span>
+            <h3>Online Order</h3>
+            <p>Browse the menu, customize your drink from any device. We'll have it ready when you are.</p>
+            <a asp-controller="Product" asp-action="Index" class="cf-text-link">Start an order <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="cf-order-card cf-order-featured">
+            <span class="cf-order-num">02</span>
+            <span class="cf-order-icon"><i class="bi bi-qr-code-scan"></i></span>
+            <h3>Table QR Order</h3>
+            <p>Already with us? Scan the QR code on your table, order in seconds and we'll bring everything straight to you.</p>
+            <a asp-controller="Product" asp-action="Index" class="cf-text-link">How it works <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="cf-order-card">
+            <span class="cf-order-num">03</span>
+            <span class="cf-order-icon"><i class="bi bi-bag-check"></i></span>
+            <h3>Takeaway / Pickup</h3>
+            <p>Order ahead, skip the line and grab your treats from our pickup counter.</p>
+            <a href="#contact" class="cf-text-link">Find the café <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="about" class="cf-section cf-section-cream">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal">
+          <div class="cf-collage">
+            <div class="cf-collage-main">
+              <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80"
+                   alt="Cozy café interior with soft light" data-fallback="cafe" loading="lazy" />
+            </div>
+            <div class="cf-collage-side">
+              <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80"
+                   alt="Berry dessert in a glass" data-fallback="cake" loading="lazy" />
+            </div>
+            <div class="cf-collage-note">
+              <i class="bi bi-flower1"></i>
+              <span>Baked with love, served with a smile.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 reveal">
+          <span class="cf-eyebrow">Our story</span>
+          <h2 class="cf-section-title text-start">A little pink corner for slow mornings</h2>
+          <p class="cf-body-lg">
+            CafeFlow started as a tiny counter with one espresso machine and a big
+            love for pretty desserts. Today it's a gathering place for friends,
+            first dates, quiet reading hours and every kind of celebration in between.
+          </p>
+          <div class="row g-3 mt-2">
+            <div class="col-sm-6">
+              <div class="cf-feature">
+                <span class="cf-feature-icon"><i class="bi bi-house-heart"></i></span>
+                <div>
+                  <h4>Cozy atmosphere</h4>
+                  <p>Soft light, plush seats and good music.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="cf-feature">
+                <span class="cf-feature-icon"><i class="bi bi-flower2"></i></span>
+                <div>
+                  <h4>Fresh ingredients</h4>
+                  <p>Local dairy, seasonal fruit, real butter.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="cf-feature">
+                <span class="cf-feature-icon"><i class="bi bi-cup-hot"></i></span>
+                <div>
+                  <h4>Handcrafted drinks</h4>
+                  <p>Specialty beans, roasted in small batches.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="cf-feature">
+                <span class="cf-feature-icon"><i class="bi bi-cake"></i></span>
+                <div>
+                  <h4>Daily desserts</h4>
+                  <p>Baked every morning in our own kitchen.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="featured" class="cf-section cf-section-tint">
+    <div class="container">
+      <div class="cf-section-head reveal">
+        <span class="cf-eyebrow">Signature treats</span>
+        <h2 class="cf-section-title">Featured products</h2>
+      </div>
+      <div class="row g-4">
+        @foreach (var product in Model.FeaturedProducts)
+        {
+          <div class="col-sm-6 col-lg-3 reveal">
+            <article class="cf-product-card">
+              <div class="cf-product-img">
+                @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                {
+                  <img src="@product.ImageUrl" alt="@product.Name" data-fallback="coffee" loading="lazy" />
+                }
+                else
+                {
+                  <div class="cf-img-fallback"><i class="bi bi-cup-hot"></i></div>
+                }
+                <span class="cf-tag">Featured</span>
+              </div>
+              <div class="cf-product-body">
+                <div class="cf-rating">@product.CategoryName</div>
+                <h3>@product.Name</h3>
+                <p>@product.Description</p>
+                <div class="cf-product-foot">
+                  <span class="cf-price">From @product.StartingPrice.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))</span>
+                  <a class="btn cf-add-btn" asp-controller="Product" asp-action="Detail" asp-route-id="@product.Id">Details <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        }
+      </div>
+      <div class="text-center mt-5 reveal"><a asp-controller="Product" asp-action="Index" class="btn cf-btn-outline cf-btn-lg">See the full menu <i class="bi bi-arrow-right"></i></a></div>
+    </div>
+  </section>

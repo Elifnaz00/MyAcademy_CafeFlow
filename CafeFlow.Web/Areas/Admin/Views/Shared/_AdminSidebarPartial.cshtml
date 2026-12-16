@@ -1,0 +1,113 @@
+﻿@{
+    var controller = ViewContext.RouteData
+        .Values["controller"]?.ToString();
+}
+
+<aside class="adm-sidebar" id="admSidebar">
+
+    <a asp-area="Admin"
+       asp-controller="Dashboard"
+       asp-action="Index"
+       class="adm-brand">
+
+        <span class="adm-brand-mark">
+            <i class="bi bi-cup-hot-fill"></i>
+        </span>
+
+        <span class="adm-brand-text">
+            <strong>Cafe<span>Flow</span></strong>
+            <small>Management Studio</small>
+        </span>
+
+    </a>
+
+    <nav class="adm-nav">
+
+        <div class="adm-nav-group">
+
+            <div class="adm-nav-label">Overview</div>
+
+            <a asp-area="Admin"
+               asp-controller="Dashboard"
+               asp-action="Index"
+               class="adm-nav-link @(controller == "Dashboard" ? "active" : "")">
+
+                <i class="bi bi-grid-1x2"></i>
+                <span>Dashboard</span>
+
+            </a>
+
+        </div>
+
+        <div class="adm-nav-group">
+
+            <div class="adm-nav-label">Management</div>
+
+            <a asp-area="Admin"
+               asp-controller="Category"
+               asp-action="Index"
+               class="adm-nav-link @(controller == "Category" ? "active" : "")">
+
+                <i class="bi bi-tags"></i>
+                <span>Categories</span>
+
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="Order"
+               asp-action="Index"
+               class="adm-nav-link @(controller == "Order" ? "active" : "")">
+
+                <i class="bi bi-receipt"></i>
+                <span>Orders</span>
+
+            </a>
+
+        </div>
+
+        <div class="adm-nav-group">
+
+            <div class="adm-nav-label">System</div>
+
+          
+            <a asp-area=""
+               asp-controller="Home"
+               asp-action="Index"
+               class="adm-nav-link">
+
+                <i class="bi bi-shop"></i>
+                <span>Visit Website</span>
+
+            </a>
+
+        </div>
+
+    </nav>
+
+    <div class="adm-profile">
+
+        <span class="adm-avatar">AD</span>
+
+        <div class="adm-profile-text">
+            <strong>Administrator</strong>
+            <small>Cafe Manager</small>
+        </div>
+
+        <form asp-area=""
+              asp-controller="Account"
+              asp-action="Logout"
+              method="post">
+
+            <button type="submit"
+                    class="adm-icon-btn"
+                    title="Log out">
+
+                <i class="bi bi-box-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>

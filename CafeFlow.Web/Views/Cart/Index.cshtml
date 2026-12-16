@@ -1,0 +1,525 @@
+﻿@model CafeFlow.Dto.CartDtos.CartDto
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Your Cart";
+
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/cart.css"
+          asp-append-version="true" />
+}
+
+<section class="cf-cart-section" style="padding-top:120px;">
+
+    <div class="container">
+
+        <div class="mb-4">
+            <h1>Your Shopping Cart</h1>
+            <p class="text-muted">
+                Review your favorite treats before ordering.
+            </p>
+        </div>
+
+        @Html.AntiForgeryToken()
+
+        <div id="cartMessage"
+             class="alert alert-danger d-none"
+             role="alert">
+        </div>
+
+        <div class="row g-4">
+
+            <!-- LEFT SIDE -->
+            <div class="col-lg-8">
+
+                <!-- Cart Items -->
+                <section class="cf-panel">
+
+                    <div class="cf-panel-head">
+
+                        <h2 class="cf-panel-title">
+                            <span class="cf-step">1</span>
+
+                            Your Treats
+
+                            <small class="text-muted fs-6 fw-normal">
+                                (@Model.TotalItemCount items)
+                            </small>
+                        </h2>
+
+                        @if (Model.Items.Any())
+                        {
+                            <button type="button"
+                                    class="cf-clear-btn"
+                                    id="clearCartBtn"
+                                    data-url="@Url.Action("ClearCart", "Cart")">
+
+                                <i class="bi bi-trash3"></i>
+                                Clear cart
+
+                            </button>
+                        }
+
+                    </div>
+
+                    @if (!Model.Items.Any())
+                    {
+                        <div class="cf-empty-cart">
+
+                            <div class="cf-empty-art">
+
+                                <span class="cf-empty-circle"></span>
+
+                                <span class="cf-empty-main">
+                                    <i class="bi bi-bag-heart"></i>
+                                </span>
+
+                            </div>
+
+                            <h2>Your cart feels a little lonely...</h2>
+
+                            <p>Let's fill it with something sweet!</p>
+
+                            <a asp-controller="Product"
+                               asp-action="Index"
+                               class="btn cf-btn-primary">
+
+                                Explore Our Menu
+
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div id="cartList">
+
+                            @foreach (var item in Model.Items)
+                            {
+                                <article class="cf-item">
+
+                                    <!-- Product Image -->
+                                    <div class="cf-item-thumb">
+
+                                        <img src="@item.ImageUrl"
+                                             alt="@item.ProductName" />
+
+                                    </div>
+
+                                    <!-- Product Information -->
+                                    <div>
+
+                                        <h3 class="cf-item-name">
+
+                                            <a asp-controller="Product"
+                                               asp-action="Detail"
+                                               asp-route-id="@item.ProductId">
+
+                                                @item.ProductName
+
+                                            </a>
+
+                                        </h3>
+
+                                        <p class="cf-item-desc">
+                                            Size: @item.SizeName
+                                        </p>
+
+                                        @foreach (var option in item.Options)
+                                        {
+                                            <div class="small text-muted mb-1">
+
+                                                <i class="bi bi-check2"></i>
+
+                                                @option.OptionName
+
+                                                @if (option.AdditionalPrice > 0)
+                                                {
+                                                    <span>
+                                                        (+@option.AdditionalPrice.ToString("C2", culture))
+                                                    </span>
+                                                }
+
+                                            </div>
+                                        }
+
+                                        @if (!string.IsNullOrWhiteSpace(item.Note))
+                                        {
+                                            <p class="small text-muted mt-2">
+
+                                                <i class="bi bi-chat-left-text"></i>
+
+                                                @item.Note
+
+                                            </p>
+                                        }
+
+                                        <div class="cf-item-actions mt-3">
+
+                                            <button type="button"
+                                                    class="btn btn-sm text-danger js-remove-item"
+                                                    data-id="@item.CartItemId"
+                                                    data-url="@Url.Action("RemoveItem", "Cart")">
+
+                                                <i class="bi bi-trash3"></i>
+                                                Remove
+
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Price & Quantity -->
+                                    <div class="cf-item-side">
+
+                                        <span class="cf-line-total">
+                                            @item.LineTotal.ToString("C2", culture)
+                                        </span>
+
+                                        <small class="cf-unit text-muted">
+                                            @item.UnitPrice.ToString("C2", culture) / item
+                                        </small>
+
+                                        <div class="cf-stepper">
+
+                                            <button type="button"
+                                                    class="js-update-quantity"
+                                                    data-id="@item.CartItemId"
+                                                    data-quantity="@(item.Quantity - 1)"
+                                                    data-url="@Url.Action("UpdateQuantity", "Cart")"
+                                                    disabled="@(item.Quantity <= 1)"
+                                                    aria-label="Decrease quantity">
+
+                                                <i class="bi bi-dash"></i>
+
+                                            </button>
+
+                                            <span>@item.Quantity</span>
+
+                                            <button type="button"
+                                                    class="js-update-quantity"
+                                                    data-id="@item.CartItemId"
+                                                    data-quantity="@(item.Quantity + 1)"
+                                                    data-url="@Url.Action("UpdateQuantity", "Cart")"
+                                                    disabled="@(item.Quantity >= 20)"
+                                                    aria-label="Increase quantity">
+
+                                                <i class="bi bi-plus"></i>
+
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                </article>
+                            }
+
+                        </div>
+
+                        <a asp-controller="Product"
+                           asp-action="Index"
+                           class="cf-continue">
+
+                            <span>
+                                <i class="bi bi-arrow-left"></i>
+                            </span>
+
+                            Continue Shopping
+
+                        </a>
+                    }
+
+                </section>
+
+                <!-- Order Type -->
+                @if (Model.Items.Any())
+                {
+                    <section class="cf-panel">
+
+                        <div class="cf-panel-head">
+
+                            <h2 class="cf-panel-title">
+
+                                <span class="cf-step">2</span>
+
+                                How Would You Like Your Order?
+
+                            </h2>
+
+                        </div>
+
+                        <div class="cf-type-grid">
+
+                            <!-- Delivery -->
+                            <label class="cf-type">
+
+                                <input type="radio"
+                                       name="OrderType"
+                                       value="1"
+                                       class="js-order-type"
+                                       data-url="@Url.Action("UpdateOrderType", "Cart")"
+                                       checked="@(Model.OrderType == 1)" />
+
+                                <span class="cf-type-card">
+
+                                    <span class="cf-type-check">
+                                        <i class="bi bi-check-lg"></i>
+                                    </span>
+
+                                    <span class="cf-type-icon">
+                                        <i class="bi bi-scooter"></i>
+                                    </span>
+
+                                    <span class="cf-type-text">
+
+                                        <span class="cf-type-name">
+                                            Delivery
+                                        </span>
+
+                                        <span class="cf-type-desc">
+                                            Delivered to your doorstep.
+                                        </span>
+
+                                    </span>
+
+                                </span>
+
+                            </label>
+
+                            <!-- Pickup -->
+                            <label class="cf-type">
+
+                                <input type="radio"
+                                       name="OrderType"
+                                       value="2"
+                                       class="js-order-type"
+                                       data-url="@Url.Action("UpdateOrderType", "Cart")"
+                                       checked="@(Model.OrderType == 2)" />
+
+                                <span class="cf-type-card">
+
+                                    <span class="cf-type-check">
+                                        <i class="bi bi-check-lg"></i>
+                                    </span>
+
+                                    <span class="cf-type-icon">
+                                        <i class="bi bi-bag"></i>
+                                    </span>
+
+                                    <span class="cf-type-text">
+
+                                        <span class="cf-type-name">
+                                            Pickup
+                                        </span>
+
+                                        <span class="cf-type-desc">
+                                            Pick up your order at our cafe.
+                                        </span>
+
+                                    </span>
+
+                                </span>
+
+                            </label>
+
+                            <!-- Dine-In -->
+                            <label class="cf-type">
+
+                                <input type="radio"
+                                       name="OrderType"
+                                       value="3"
+                                       class="js-order-type"
+                                       data-url="@Url.Action("UpdateOrderType", "Cart")"
+                                       checked="@(Model.OrderType == 3)" />
+
+                                <span class="cf-type-card">
+
+                                    <span class="cf-type-check">
+                                        <i class="bi bi-check-lg"></i>
+                                    </span>
+
+                                    <span class="cf-type-icon">
+                                        <i class="bi bi-cup-hot"></i>
+                                    </span>
+
+                                    <span class="cf-type-text">
+
+                                        <span class="cf-type-name">
+                                            Dine-In
+                                        </span>
+
+                                        <span class="cf-type-desc">
+                                            Enjoy your order at our cafe.
+                                        </span>
+
+                                        <span class="cf-type-badge pending">
+                                            <i class="bi bi-qr-code"></i>
+                                            Table QR needed
+                                        </span>
+
+                                    </span>
+
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </section>
+                }
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="col-lg-4">
+
+                <div class="cf-summary-wrap">
+
+                    <aside class="cf-summary">
+
+                        <div class="cf-summary-head">
+
+                            <h2>Order Summary</h2>
+
+                            <p>A little happiness in every order.</p>
+
+                        </div>
+
+                        <div class="cf-summary-body">
+
+                            <ul class="cf-summary-items">
+
+                                @foreach (var item in Model.Items)
+                                {
+                                    <li>
+
+                                        <span>
+                                            @item.Quantity × @item.ProductName
+                                        </span>
+
+                                        <span>
+                                            @item.LineTotal.ToString("C2", culture)
+                                        </span>
+
+                                    </li>
+                                }
+
+                            </ul>
+
+                            <ul class="cf-sum-rows">
+
+                                <li>
+
+                                    <span>Subtotal</span>
+
+                                    <span id="sumSubtotal">
+                                        @Model.SubTotal.ToString("C2", culture)
+                                    </span>
+
+                                </li>
+
+                                <li class="cf-sum-sub">
+
+                                    <span>incl. customizations</span>
+
+                                    <span>
+                                        @Model.Items.Sum(x => (x.SizeAdditionalPrice + x.OptionsTotalPrice) * x.Quantity).ToString("C2", culture)
+                                    </span>
+
+                                </li>
+
+                                <li>
+
+                                    <span>Delivery Fee</span>
+
+                                    <span id="sumDelivery">
+                                        @Model.DeliveryFee.ToString("C2", culture)
+                                    </span>
+
+                                </li>
+
+                            </ul>
+
+                            <div class="cf-grand">
+
+                                <span>Total</span>
+
+                                <strong id="sumTotal">
+                                    @Model.TotalPrice.ToString("C2", culture)
+                                </strong>
+
+                            </div>
+
+                            @if (Model.Items.Any())
+                            {
+                                <a asp-controller="Checkout"
+                                   asp-action="Index"
+                                   class="btn btn-primary w-100">
+                                    Proceed to Checkout
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            }
+
+                            <div class="cf-secure">
+
+                                <i class="bi bi-info-circle"></i>
+
+                                <span>
+                                    Free delivery on orders of ₺500 or more.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                    <div class="cf-perks">
+
+                        <div class="cf-perk">
+                            <i class="bi bi-cup-hot"></i>
+                            Freshly made
+                        </div>
+
+                        <div class="cf-perk">
+                            <i class="bi bi-heart"></i>
+                            Made with love
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+   @section Scripts {
+
+    <script>
+        const cartCount = document.getElementById("cartCount");
+
+        if (cartCount) {
+            cartCount.textContent = "@Model.TotalItemCount";
+        }
+    </script>
+
+    <script src="~/js/cart.js"
+            asp-append-version="true"></script>
+
+}
+

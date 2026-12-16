@@ -1,0 +1,201 @@
+﻿<footer class="cf-footer" id="contact">
+
+    <div class="container">
+
+        <!-- Newsletter -->
+        <div class="cf-newsletter reveal">
+
+            <div>
+                <h3>Get sweet news first</h3>
+
+                <p>
+                    New flavors, seasonal menus and
+                    members-only offers.
+                </p>
+            </div>
+
+            <form class="cf-newsletter-form"
+                  id="newsletterForm">
+
+                <input type="email"
+                       placeholder="Your email address"
+                       aria-label="Email address"
+                       required />
+
+                <button class="btn cf-btn-primary"
+                        type="submit">
+                    Subscribe
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="row g-5 cf-footer-main">
+
+            <!-- Brand -->
+            <div class="col-lg-4">
+
+                <a class="cf-logo mb-3 d-inline-flex"
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <span class="cf-logo-mark">
+                        <i class="bi bi-cup-hot-fill"></i>
+                    </span>
+
+                    Cafe<span>Flow</span>
+                </a>
+
+                <p class="cf-footer-text">
+                    A boutique café for handcrafted coffee,
+                    pretty desserts and slow, happy moments.
+                </p>
+
+                <div class="cf-socials">
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="TikTok">
+                        <i class="bi bi-tiktok"></i>
+                    </a>
+
+                    <a href="#" aria-label="Pinterest">
+                        <i class="bi bi-pinterest"></i>
+                    </a>
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Explore -->
+            <div class="col-6 col-lg-2">
+
+                <h5>Explore</h5>
+
+                <ul class="cf-footer-links">
+
+                    <li>
+                        <a asp-controller="Home"
+                           asp-action="Index">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Product"
+                           asp-action="Index">
+                            Menu
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Home"
+                           asp-action="Index"
+                           asp-fragment="about">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Home"
+                           asp-action="Index"
+                           asp-fragment="order">
+                            Order
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- Contact -->
+            <div class="col-6 col-lg-3">
+
+                <h5>Visit us</h5>
+
+                <ul class="cf-contact-list">
+
+                    <li>
+                        <i class="bi bi-geo-alt"></i>
+                        24 Blossom Street, Rose District
+                    </li>
+
+                    <li>
+                        <i class="bi bi-telephone"></i>
+
+                        <a href="tel:+15550142233">
+                            +1 (555) 014-2233
+                        </a>
+                    </li>
+
+                    <li>
+                        <i class="bi bi-envelope"></i>
+
+                        <a href="mailto:hello@cafeflow.com">
+                            hello@cafeflow.com
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- Opening Hours -->
+            <div class="col-lg-3">
+
+                <h5>Opening hours</h5>
+
+                <ul class="cf-hours">
+
+                    <li>
+                        <span>Mon – Fri</span>
+                        <span>07:30 – 21:00</span>
+                    </li>
+
+                    <li>
+                        <span>Saturday</span>
+                        <span>08:30 – 22:00</span>
+                    </li>
+
+                    <li>
+                        <span>Sunday</span>
+                        <span>09:00 – 20:00</span>
+                    </li>
+
+                </ul>
+
+                <span class="cf-open-now" id="openStatus">
+                    <span class="cf-dot"></span>
+                    Opening hours
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Copyright -->
+        <div class="cf-footer-bottom">
+
+            <span>
+                © <span id="year">@DateTime.Now.Year</span>
+                CafeFlow. All rights reserved.
+            </span>
+
+            <span>
+                Made with
+                <i class="bi bi-heart-fill"></i>
+                and good coffee.
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>

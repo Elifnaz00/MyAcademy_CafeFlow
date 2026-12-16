@@ -1,0 +1,128 @@
+﻿@model CreateCategoryDto
+
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="adm-page-head">
+
+    <div>
+        <h1 class="adm-page-title">Create New Category</h1>
+        <p class="adm-page-sub">Add a new category to your cafe menu.</p>
+    </div>
+
+    <a asp-action="Index" class="adm-btn adm-btn-light">
+        <i class="bi bi-arrow-left"></i>
+        Back to Categories
+    </a>
+
+</div>
+
+<div class="adm-card p-4">
+
+    <form asp-action="Create" method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3">
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <label asp-for="Name" class="form-label">
+                    Category Name
+                </label>
+
+                <input asp-for="Name"
+                       class="adm-input w-100"
+                       required />
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label asp-for="DisplayOrder" class="form-label">
+                    Display Order
+                </label>
+
+                <input asp-for="DisplayOrder"
+                       type="number"
+                       min="0"
+                       class="adm-input w-100" />
+
+            </div>
+
+            <div class="col-12">
+
+                <label asp-for="Description" class="form-label">
+                    Description
+                </label>
+
+                <textarea asp-for="Description"
+                          class="adm-textarea w-100"
+                          rows="4"></textarea>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label asp-for="ImageUrl" class="form-label">
+                    Image URL
+                </label>
+
+                <input asp-for="ImageUrl"
+                       class="adm-input w-100" />
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label asp-for="Icon" class="form-label">
+                    Bootstrap Icon
+                </label>
+
+                <input asp-for="Icon"
+                       class="adm-input w-100"
+                       placeholder="bi bi-cup-hot" />
+
+            </div>
+
+            <div class="col-12">
+
+                <div class="form-check form-switch">
+
+                    <input asp-for="IsActive"
+                           class="form-check-input" />
+
+                    <label asp-for="IsActive"
+                           class="form-check-label">
+                        Active Category
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+
+            <a asp-action="Index"
+               class="adm-btn adm-btn-light">
+                Cancel
+            </a>
+
+            <button type="submit"
+                    class="adm-btn adm-btn-primary">
+
+                <i class="bi bi-check2"></i>
+                Save Category
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
